@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When "Equal" Isn't Fair — Hanshu Yu</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="sheet">
+    <nav class="nav">
+      <a href="../index.html">Front Page</a>
+      <a href="blogs.html">Blogs</a>
+    </nav>
+
+    <article>
+      <h1>When "Equal" Isn't Fair: The Hidden Puzzle of Fairness in Social Networks</h1>
+
+      <p>Imagine a local health department trying to get the word out about a new vaccination campaign. Rather than sending out impersonal flyers, they recruit a handful of volunteer "ambassadors" from the community to visit their neighbors and share advice. To figure out who should visit whom, the health service builds a map of the town's social network—tracking who attends the same community centers, parks, and local events—and runs an algorithm to group residents into tight-knit "communities." Each ambassador is then assigned to visit the people in their detected group.</p>
+
+      <p>It sounds like a smart, data-driven way to do public health. Naturally, the health service wants to make sure the algorithm is <strong>fair</strong>. If this were a loan-approval algorithm or a hiring tool, we would have a familiar playbook for auditing fairness: we could look at past outcomes—who repaid a loan, who succeeded in a job—and check whether the algorithm makes mistakes more often for one demographic group than another.</p>
+
+      <p>In a social network, however, that playbook falls apart.</p>
+
+      <h3>The breakdown of the default playbook</h3>
+
+      <p>The first problem is that social networks rarely come with an objective answer key. In our health campaign, what is a resident's "true" community? Is it the neighborhood they live in, the people they see at the community center, or the smaller circle of friends they actually trust for medical advice? Different algorithms will slice the same town into different groups, and multiple groupings can be completely defensible depending on what you care about. Without a single "ground truth" to check the algorithm against, it is hard to even say the algorithm got someone's community wrong.</p>
+
+      <p>Even if we <em>could</em> agree on everyone's true social circle, a network grouping by itself doesn't help or hurt anyone. Being placed in the "wrong" cluster on a computer screen only matters once an institution decides how to act on it. A resident might be misclassified by the algorithm and still end up with a great ambassador—or be classified "correctly" and still get left out because their group didn't have a volunteer. Simply counting classification errors misses what is actually at stake for the people involved.</p>
+
+      <p>Many existing attempts to measure fairness in networks try to work around this by checking whether an algorithm's accuracy is roughly equal across different people or groups. On the surface, that sounds reasonable. In practice, it creates a bizarre loophole: an algorithm that fails <em>everyone</em> equally badly can earn a perfect fairness score. Equality of errors is not the same thing as fair treatment, and forcing an algorithm to equalize its scores can sometimes "level down"—making the system worse for some people just to close a statistical gap, without actually helping anyone.</p>
+
+      <p>When pressed on these moral blind spots, researchers often retreat behind a convenient defense: that "algorithmic fairness" is just a technical term of art, not meant to capture moral fairness in full. Yet they rarely treat it that way in practice. The literature still freely stamps systems as "fair" or "unfair," presenting compliance with a narrow statistical ratio as a kind of ethical certification. You can't have it both ways. The word <em>fair</em> carries real moral weight—calling a system fair tells the people affected by it that their claims were respected. Putting the word "algorithmic" in front of "fairness" tells us <em>what</em> is being evaluated; it doesn't give us a free pass to dilute what fairness actually means.</p>
+
+      <p>Finally, networks often reflect real-world inequalities long before an algorithm ever touches them. Think about shift workers in our town who rarely have time to attend community venues. Because the health service has very little data on their social ties, <em>no</em> algorithm—no matter how sophisticated—can reliably figure out which ambassador they trust. If an audit simply flags the algorithm as "unfair" because shift workers are reached less often, it points the finger at the wrong place. The bottleneck isn't the math; it's the way the data was collected in the first place.</p>
+
+      <h3>Rethinking What an Audit Should Do</h3>
+
+      <p>These puzzles have led me to rethink what it actually means to audit an algorithm when there is no ground truth. In my current research, I explore a different way of approaching fairness in network science—one that steps back from chasing single parity scores and instead asks more fundamental questions about <strong>what people are actually owed</strong>, <strong>what the available evidence can realistically support</strong>, and <strong>where responsibility truly lies</strong> when an algorithm falls short.</p>
+
+      <p>The takeaway points toward a more honest kind of auditing: one that separates what an algorithm failed to do from what the data never allowed it to see, and recognizes that sometimes the most responsible verdict an audit can deliver is to acknowledge the limits of our evidence rather than stamp a system "fair" or "unfair."</p>
+
+      <p><em>I'm currently finalizing the full paper on this framework—stay tuned for more details once it's out!</em></p>
+    </article>
+  </main>
+</body>
+</html>
